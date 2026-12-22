@@ -1,14 +1,20 @@
 # Counting vehicles on US-101
 
-A camera can show the same number of vehicles in two frames even as traffic moves past a counting line. I used recorded vehicle positions on US-101 to test how many crossings a simple count misses and whether tracking individual vehicles recovers them.
+In one US-101 recording, vehicle 138 crosses a counting line just as vehicle 129 leaves the visible road segment. There are 11 vehicles beyond the line before the crossing and 11 afterward. A counter that only notices increases records zero. The correct answer is one.
 
-In two consecutive frames, I counted 11 vehicles downstream of the line. One vehicle had crossed just as another left the road segment. Across twelve ten-second windows, adding up increases in the downstream count missed **58 of 290 crossings (20%)**.
+That example illustrates the difference between **how many vehicles are present** and **how many pass a point**. I wanted to find out how often the first count misses the second, and whether following individual vehicles fixes the problem when part of the road is hidden.
+
+I used 22,774 recorded positions from three US-101 recordings. Each vehicle has an ID, so I could count the true crossings first, hide the IDs and ask three tracking algorithms to reconnect the positions. This isolates the tracking problem without requiring a camera or a vehicle detector.
+
+[Follow the vehicles in the notebook](study.ipynb)
+
+## How often did the simple counter miss a crossing?
+
+Across twelve ten-second windows, adding up increases in the downstream count missed **58 of 290 crossings (20%)**.
 
 ![Three vehicles approach the counting line, shown from above and over time](paths.png)
 
 ## Does tracking help?
-
-I used 22,774 positions from three US-101 recordings. I counted crossings using vehicle IDs, then hid the IDs and linked positions across frames. This tests tracking after detection, not detection from video.
 
 All three trackers found all 290 crossings. When I hid a 16-foot strip around the line and allowed three missing frames, nearest-neighbour matching found none. Predicting motion recovered 130 crossings with greedy matching and 131 with joint assignment, an approach also used in [SORT](https://arxiv.org/abs/1602.00763).
 
