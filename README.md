@@ -1,6 +1,6 @@
 # Counting vehicles on US-101
 
-How many vehicles cross a line while the number in view stays the same?
+A camera can show the same number of vehicles in two frames even as traffic moves past a counting line. I used recorded vehicle positions on US-101 to test how many crossings a simple count misses and whether tracking individual vehicles recovers them.
 
 In two consecutive frames, I counted 11 vehicles downstream of the line. One vehicle had crossed just as another left the road segment. Across twelve ten-second windows, adding up increases in the downstream count missed **58 of 290 crossings (20%)**.
 
