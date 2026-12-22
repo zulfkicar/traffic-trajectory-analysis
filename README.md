@@ -1,20 +1,22 @@
-# Counting vehicles on US-101
+# Vehicle Counting and Trajectory Tracking on US-101
 
-In one US-101 recording, vehicle 138 crosses a counting line just as vehicle 129 leaves the visible road segment. There are 11 vehicles beyond the line before the crossing and 11 afterward. A counter that only notices increases records zero. The correct answer is one.
+## Introduction
 
-That example illustrates the difference between **how many vehicles are present** and **how many pass a point**. I wanted to find out how often the first count misses the second, and whether following individual vehicles fixes the problem when part of the road is hidden.
+Traffic flow measures how many vehicles pass a fixed point during a given interval. A count of vehicles visible in a road segment measures something different. When one vehicle crosses the counting line as another leaves the segment, the visible count stays constant even though a crossing occurred.
 
-I used 22,774 recorded positions from three US-101 recordings. Each vehicle has an ID, so I could count the true crossings first, hide the IDs and ask three tracking algorithms to reconnect the positions. This isolates the tracking problem without requiring a camera or a vehicle detector.
+I used 22,774 recorded vehicle positions from three US-101 recordings in the NGSIM dataset to measure how often a count based on successive frames misses these crossings. The recorded vehicle identifiers provided a reference count. I then removed those identifiers and compared three methods for linking positions across frames, both with complete observations and with gaps near the counting line.
+
+The study uses recorded positions rather than raw video, so it evaluates tracking and counting independently of vehicle detection.
 
 [Follow the vehicles in the notebook](study.ipynb)
 
-## How often did the simple counter miss a crossing?
+## Counting errors across consecutive frames
 
 Across twelve ten-second windows, adding up increases in the downstream count missed **58 of 290 crossings (20%)**.
 
 ![Three vehicles approach the counting line, shown from above and over time](paths.png)
 
-## Does tracking help?
+## Tracking performance with missing observations
 
 All three trackers found all 290 crossings. When I hid a 16-foot strip around the line and allowed three missing frames, nearest-neighbour matching found none. Predicting motion recovered 130 crossings with greedy matching and 131 with joint assignment, an approach also used in [SORT](https://arxiv.org/abs/1602.00763).
 
